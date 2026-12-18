@@ -7,14 +7,14 @@
 <header><div class="brand"><i></i> MLD Lab</div><a href="https://github.com/BanksKB/rubiks-cube-mld">Izvorni kod ↗</a></header>
 <main>
 <h1>Rubikova kocka</h1>
-<p>Promiješaj kocku, pronađi najkraće rješenje i prati svaki okret.</p>
+<p>Promiješaj kocku i klikni „Složi” za animaciju najkraćeg rješenja.</p>
 <div class="layout">
 <section class="stage">
 <div class="top"><b id="counter"></b><div><button id="mode">2D mreža</button> <button id="home" aria-label="Vrati pogled">⟲</button></div></div>
 <canvas id="scene" aria-label="Interaktivna Rubikova kocka"></canvas>
 <div id="tip">Povuci za promjenu pogleda</div>
 <div class="manual" id="manual"></div>
-<div class="mix"><select id="size" aria-label="Broj poteza miješanja"></select><button id="mix">Promiješaj</button><button id="reset">Složi</button></div>
+<div class="mix"><select id="size" aria-label="Broj poteza miješanja"></select><button id="mix">Promiješaj</button><button id="reset" style="background:#2959d9;color:white" title="Pronađi rješenje i pokreni animaciju">Složi</button></div>
 </section>
 <section class="panel">
 <div class="label">01 &nbsp; / &nbsp; POČETNO STANJE</div>
@@ -36,5 +36,5 @@
 <p>Svaki okret od 90° računa se kao jedan potez. Pretraga je ograničena na 10 poteza. Oznake prate izvorne matrice iz rada. Gledano izravno u stranu, R je okret suprotno od kazaljke na satu, a R′ u smjeru kazaljke. To je obrnuto od standardne notacije.</p>
 <p>¹ Broj stanja zbroj je veličina obaju skupova posjećenih stanja. Stupci prikazuju njihov rast po dubini na logaritamskoj skali.</p></details>
 </main>
-<script src="moves.js"></script><script src="geometry.js"></script><script src="render.js"></script><script src="lab.js"></script>
+<script src="moves.js"></script><script src="geometry.js"></script><script src="render.js"></script><script src="lab.js?v=2"></script>
 </html>
