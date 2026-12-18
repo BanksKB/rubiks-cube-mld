@@ -1,6 +1,7 @@
 const names=Object.keys(moves),sides=['Gornja','Lijeva','Prednja','Desna','Stražnja','Donja'];
 const fmt=x=>x.toLocaleString('hr-HR'),inv=m=>m.length===1?m+"'":m[0];
 let initial,seq=[],solution=[],at=0,busy=false,playing=false,worker=null,found=false;
+let exact=true;
 let activeMove=null,runId=0;
 function showTurn(){
  const tip=$('tip');
@@ -18,13 +19,15 @@ function showTurn(){
 function controls(){
  showTurn();
  $('mode').disabled=busy||playing;
- $('reset').disabled=busy||playing||!!worker;
+
  $('prev').disabled=busy||playing||!at;
  $('next').disabled=busy||playing||at>=solution.length;
  $('play').disabled=!solution.length||busy&&!playing;
  $('play').textContent=playing?'Ⅱ Pauza':at&&at===solution.length?'↻ Ponovi':'▶ Pokreni';
  $('solve').disabled=busy||playing;
- for(const el of document.querySelectorAll('.manual button,#mix,#reset,#size'))el.disabled=busy||playing||!!worker;
+ if(!worker)$('solve').textContent=playing?'Slaganje u tijeku…':found?(at===solution.length?'↻ Ponovi slaganje':'▶ Nastavi slaganje'):'▶ Pronađi rješenje i složi kocku';
+ $('amount').textContent=seq.length+' '+(seq.length===1?'POTEZ':'POTEZA');
+ for(const el of document.querySelectorAll('.manual button,#mix,#size'))el.disabled=busy||playing||!!worker;
  $('counter').textContent=state.filter((v,i)=>v===goal[i]).length+' / 48 na mjestu';
  $('path').replaceChildren();
  solution.forEach((m,i)=>{
@@ -35,7 +38,7 @@ function controls(){
   b.onclick=()=>jump(i+1);$('path').append(b)
  });
  if(found){
-  $('status').textContent=(at===solution.length?'Složeno · ':'Najkraće rješenje · ')+solution.length+' '+(solution.length===1?'potez':'poteza');
+  $('status').textContent=(at===solution.length?'Složeno · ':exact?'Najkraće rješenje · ':'Rješenje · ')+solution.length+' '+(solution.length===1?'potez':'poteza');
   const m=activeMove?.m||solution[at];
   if(activeMove)$('status').textContent=activeMove.label+' · '+m;
   $('detail').textContent=m?(activeMove?'':('Slijedi '+m+' · '))+sides[faces.indexOf(m[0])]+' strana, 90° '+(m.length===1?'suprotno od kazaljke na satu.':'u smjeru kazaljke na satu.'):'Svih 48 pomičnih polja na svojem je mjestu.';
@@ -43,11 +46,13 @@ function controls(){
 }
 function jump(n){state=solution.slice(0,n).reduce(turn,initial);at=n;render();controls()}
 function clearResult(){
- solution=[];at=0;found=false;
+ solution=[];at=0;found=false;exact=true;
+ $('comparison').hidden=true;$('metric').textContent='Dubina';
+ $('legend').innerHTML='<span>Od početka</span><span>Od cilja</span>';
  for(const id of ['time','states','depth'])$(id).textContent='–';
  $('chart').replaceChildren();
  $('status').textContent='Spremno za pretragu';
- $('detail').textContent='Pretraga koristi samo raspored boja. Granica je 10 četvrtinskih okreta.';
+ $('detail').textContent='Pretraga koristi samo raspored boja. Svaki okret od 90° računa se kao jedan potez.';
 }
 function setup(list){
  seq=list;initial=state=seq.reduce(turn,goal);clearResult();
@@ -69,19 +74,28 @@ function stop(message){
 }
 function solve(auto=false){
  if(worker)return stop('Pretraga je prekinuta');
- seq=seq.concat(solution.slice(0,at)); sequence.textContent=seq.join(' ')||'Složena kocka';initial=state.slice();clearResult();
+ seq=seq.concat(solution.slice(0,at)); $('sequence').textContent=seq.join(' ')||'Složena kocka';initial=state.slice();clearResult();
  $('status').textContent='Pretražujem stanja…';
  $('solve').textContent='Zaustavi pretragu';
- worker=new Worker('search.js');controls();
+ worker=new Worker('search.js?v=3');controls();
  worker.onerror=()=>stop('Greška pri pokretanju pretrage');
- worker.onmessage=({data:{depth,states,time,answer}})=>{
-  $('depth').textContent=depth;$('states').textContent=fmt(states[0]+states[1]);$('time').textContent=fmt(+time.toFixed(1))+' ms';
+ worker.onmessage=({data:{depth,states,time,answer,phase}})=>{
+  if(phase&&exact){
+   exact=false;$('chart').replaceChildren();$('metric').textContent='Faza';
+   $('legend').innerHTML='<span>Orijentacija</span><span>Raspored</span>';
+  }
+  if(phase)$('status').textContent=phase===1?'1/2 · Usmjeravam dijelove…':'2/2 · Tražim raspored…';
+  $('depth').textContent=phase?phase+' / 2':depth;$('states').textContent=fmt(states[0]+states[1]);$('time').textContent=fmt(+time.toFixed(1))+' ms';
   const col=document.createElement('div');col.title='Dubina '+depth+' · '+states.map(fmt).join(' / ');
-  states.forEach(n=>{const bar=document.createElement('em');bar.style.height=100*Math.log10(n+1)/5.2+'%';col.append(bar)});$('chart').append(col);
+  states.forEach(n=>{const bar=document.createElement('em');bar.style.height=Math.min(100,100*Math.log10(n+1)/7)+'%';col.append(bar)});$('chart').append(col);
   if(answer===undefined)return;
   if(answer===null)return stop('Rješenje traži više od 10 poteza');
   if(answer.reduce(turn,initial).join('')!==goal.join(''))return stop('Provjera rješenja nije prošla');
-  found=true;solution=answer;stop();if(auto&&answer.length)play()
+  found=true;solution=answer;
+  const gain=seq.length-answer.length;
+  $('comparison').hidden=false;
+  $('comparison').innerHTML='<b>'+seq.length+' → '+answer.length+'</b><span>'+(gain>0?gain+' '+(gain===1?'potez manje':'poteza manje'):gain===0?'Jednak broj poteza':'Dulje za '+(-gain))+'</span><small>'+(exact?'Dokazano najkraće':'Dvofazno rješenje · minimum nije zajamčen')+'</small>';
+  stop();if(auto&&answer.length)play()
  };
  worker.postMessage(initial.join(''));
 }
@@ -106,14 +120,14 @@ async function play(){
 }
 $('play').onclick=play;
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
-$('mix').onclick=mix;$('reset').onclick=()=>{
+$('mix').onclick=mix;
+$('solve').onclick=()=>{
  if(flat)$('mode').click();
- if(found&&at<solution.length)play();else solve(true)
+ if(found&&solution.length)play();else solve(true)
 };
-$('solve').onclick=()=>solve(false);
 $('mode').onclick=()=>{flat=!flat;$('mode').textContent=flat?'3D prikaz':'2D mreža';$('tip').textContent=flat?'Raspored strana iz Tkintera':'Povuci za promjenu pogleda';render()};
 $('home').onclick=()=>{yaw=-.62;pitch=.47;render()};
-for(let i=1;i<=10;i++)$('size').add(new Option(i+(i===1?' potez':' poteza'),i,false,i===8));
+for(const i of [1,2,3,4,5,6,7,8,9,10,20,30,40,50,80])$('size').add(new Option(i+(i===1?' potez':' poteza'),i,false,i===50));
 for(const m of names){
  const b=document.createElement('button');b.textContent=m;
  b.onclick=async()=>{
@@ -123,5 +137,5 @@ for(const m of names){
  };
  $('manual').append(b)
 }
-setup(["R","U","F'","L","D","B'","R","U'"]);
+mix();
 

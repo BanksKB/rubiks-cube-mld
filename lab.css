@@ -18,3 +18,10 @@ hr{border:0;border-top:1px solid #e1e6f0;margin:20px 0}h2{font-size:21px;letter-
 #path{display:flex;gap:4px;flex-wrap:wrap;min-height:36px;margin-bottom:12px}#path button{padding:7px 9px;font:600 15px monospace}#path .done{background:#ccf2e7;color:#02644e}#path .current{background:#234fc5;color:white}#detail{font-size:13px;margin:12px 0 0;min-height:40px}
 details{margin:20px 0 40px;padding:18px 22px;background:#e8edf5;border-radius:16px}summary{cursor:pointer;font-weight:700}details p{font-size:14px;margin:12px 0 0}
 @media(max-width:850px){.layout{grid-template-columns:1fr}main,header{max-width:600px}.panel,.stage{padding:16px}.manual{grid-template-columns:repeat(6,1fr)}.mix select,.mix button,.player>*{padding:10px 8px}canvas{height:275px}.metrics b{font-size:16px}header{height:55px}}
+
+#sequence{font-size:15px;line-height:1.55;max-height:100px;overflow:auto;word-spacing:1px;margin:9px 0 14px}
+#comparison:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:3px 14px;align-items:center;margin-top:12px;padding:12px 14px;background:#e0f6f1;color:#085b50;border-radius:12px}
+#comparison b{font-size:24px;grid-row:span 2}#comparison span{font-weight:700}#comparison small{font-size:12px}
+#path button{padding:5px 7px;font-size:14px}#path button:disabled{opacity:.83}
+.stage{align-self:start;position:sticky;top:10px}#mix{color:#fff;background:#315997}#mix:hover{background:#3865ae}
+@media(max-width:850px){.stage{position:static}#comparison b{font-size:20px}.player{gap:4px}#sequence{max-height:70px}}

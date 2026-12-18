@@ -2,7 +2,7 @@
 
 [**Open the interactive 3D demo**](https://bankskb.github.io/rubiks-cube-mld/)
 
-The web demo animates the original move matrices and displays the unfolded Tkinter layout. A browser worker uses bidirectional breadth-first search, not CPLEX, to find an optimal path within ten quarter turns. It receives the sticker colours only. It never uses the scramble history. The original matrix labels are retained, so the direction of each face turn is reversed relative to standard notation.
+The web demo animates the original move matrices and displays the unfolded Tkinter layout. The worker receives only the sticker colours. It finds optimal solutions up to ten quarter turns with bidirectional breadth-first search. Beyond that radius a two-phase search uses projection distances and iterative deepening. The second approach returns a verified sequence, without a global optimality guarantee. Both use the same move permutations as the Python model. Directions follow the original labels, reversed relative to standard notation. The browser does not run CPLEX.
 
 ## Original model
 

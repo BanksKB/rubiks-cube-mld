@@ -31,7 +31,9 @@ function solve(input){
     next.push(t);
    }
   }
-  queue[side]=next;report(d,d===10?null:undefined);
+  queue[side]=next;report(d);
  }
+ seen.forEach(m=>m.clear());queue.length=0;longer(input,start);
 }
+importScripts('phases.js');
 onmessage=e=>solve(e.data);
