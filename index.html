@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="hr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubikova kocka · MLD Lab</title>
+<link rel="stylesheet" href="lab.css">
+<header><div class="brand"><i></i> MLD Lab</div><a href="https://github.com/BanksKB/rubiks-cube-mld">Izvorni kod ↗</a></header>
+<main>
+<h1>Rubikova kocka</h1>
+<p>Promiješaj kocku, pronađi najkraće rješenje i prati svaki okret.</p>
+<div class="layout">
+<section class="stage">
+<div class="top"><b id="counter"></b><div><button id="mode">2D mreža</button> <button id="home" aria-label="Vrati pogled">⟲</button></div></div>
+<canvas id="scene" aria-label="Interaktivna Rubikova kocka"></canvas>
+<div id="tip">Povuci za promjenu pogleda</div>
+<div class="manual" id="manual"></div>
+<div class="mix"><select id="size" aria-label="Broj poteza miješanja"></select><button id="mix">Promiješaj</button><button id="reset">Složi</button></div>
+</section>
+<section class="panel">
+<div class="label">01 &nbsp; / &nbsp; POČETNO STANJE</div>
+<div id="sequence"></div>
+<button id="solve">Pronađi najkraće rješenje →</button>
+<div class="metrics"><div>Dubina<b id="depth">–</b></div><div>Stanja¹<b id="states">–</b></div><div>Vrijeme<b id="time">–</b></div></div>
+<div class="chart" id="chart"></div>
+<div class="legend"><span>Od početka</span><span>Od cilja</span></div>
+<hr>
+<div class="label">02 &nbsp; / &nbsp; RJEŠENJE</div>
+<h2 id="status" aria-live="polite">Spremno za pretragu</h2>
+<div id="path"></div>
+<div class="player"><button id="prev" aria-label="Prethodni potez">◀</button><button id="play">▶ Pokreni</button><button id="next" aria-label="Sljedeći potez">▶</button><select id="speed" aria-label="Brzina"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>
+<p id="detail"></p>
+</section>
+</div>
+<details open><summary>Kako radi model?</summary>
+<p>U završnom radu koristio sam MLD model i optimizaciju u IBM CPLEX-u. Ova web-verzija primjenjuje iste matrice za 48 pomičnih polja. Umjesto CPLEX-a koristi dvosmjernu pretragu u širinu. Jedna pretraga kreće od zadane kocke, druga od složene. Kada se susretnu, spajaju se dva dijela puta.</p>
+<p>Svaki okret od 90° računa se kao jedan potez. Pretraga je ograničena na 10 poteza. Oznake prate izvorne matrice iz rada. Gledano izravno u stranu, R je okret suprotno od kazaljke na satu, a R′ u smjeru kazaljke. To je obrnuto od standardne notacije.</p>
+<p>¹ Broj stanja zbroj je veličina obaju skupova posjećenih stanja. Stupci prikazuju njihov rast po dubini na logaritamskoj skali.</p></details>
+</main>
+<script src="moves.js"></script><script src="geometry.js"></script><script src="render.js"></script><script src="lab.js"></script>
+</html>
