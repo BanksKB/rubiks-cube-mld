@@ -35,5 +35,5 @@ function solve(input){
  }
  seen.forEach(m=>m.clear());queue.length=0;longer(input,start);
 }
-importScripts('phases.js');
+importScripts('phases.js?v=4');
 onmessage=e=>solve(e.data);

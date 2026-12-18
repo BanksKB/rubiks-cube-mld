@@ -25,3 +25,7 @@ details{margin:20px 0 40px;padding:18px 22px;background:#e8edf5;border-radius:16
 #path button{padding:5px 7px;font-size:14px}#path button:disabled{opacity:.83}
 .stage{align-self:start;position:sticky;top:10px}#mix{color:#fff;background:#315997}#mix:hover{background:#3865ae}
 @media(max-width:850px){.stage{position:static}#comparison b{font-size:20px}.player{gap:4px}#sequence{max-height:70px}}
+
+#comparison small{overflow-wrap:anywhere}
+.chart{gap:2px;overflow:hidden}.chart div{min-width:0;gap:1px}
+@media(max-width:500px){#play{font-size:12px;padding:10px 3px}.player select{max-width:62px}}

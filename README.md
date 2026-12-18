@@ -30,3 +30,7 @@ print(state.reshape(6, 8))
 
 Tests use uniquely labelled stickers to check permutation integrity, turn inverses and four-turn cycles, then undo a scramble on the colour representation.
 
+
+## Background optimisation
+
+After shuffling, the worker computes a first feasible path and explores alternative phase boundaries using quarter-turn weighted distances, three axis choices and the inverse position. It keeps only strictly shorter verified paths. The target is 25 quarter turns or fewer with a 5.5 second refinement budget and a 15 second overall guard. Playback is manual. No scramble history is passed to the worker.

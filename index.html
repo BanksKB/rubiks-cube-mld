@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rubikova kocka · MLD Lab</title>
-<link rel="stylesheet" href="lab.css?v=3">
+<link rel="stylesheet" href="lab.css?v=4">
 <header><div class="brand"><i></i> MLD Lab</div><a href="https://github.com/BanksKB/rubiks-cube-mld">Izvorni kod ↗</a></header>
 <main>
 <h1>Rubikova kocka</h1>
-<p>Promiješaj kocku, pokreni slaganje i usporedi koliko je poteza bilo potrebno u svakom smjeru.</p>
+<p>Promiješaj kocku. Rješenje se računa u pozadini, a animaciju pokrećeš kad želiš.</p>
 <div class="layout">
 <section class="stage">
 <div class="top"><b id="counter"></b><div><button id="mode">2D mreža</button> <button id="home" aria-label="Vrati pogled">⟲</button></div></div>
@@ -19,7 +19,7 @@
 <section class="panel">
 <div class="label">01 &nbsp; / &nbsp; MIJEŠANJE · <span id="amount"></span></div>
 <div id="sequence"></div>
-<button id="solve">▶ Pronađi rješenje i složi kocku</button>
+<button id="solve">Pronađi rješenje</button>
 <div id="comparison" hidden></div><div class="metrics"><div><span id="metric">Dubina</span><b id="depth">–</b></div><div>Pretraga¹<b id="states">–</b></div><div>Vrijeme<b id="time">–</b></div></div>
 <div class="chart" id="chart"></div>
 <div class="legend" id="legend"><span>Od početka</span><span>Od cilja</span></div>
@@ -33,9 +33,9 @@
 </div>
 <details open><summary>Kako radi model?</summary>
 <p>Web-demo koristi matrice prijelaza iz mog završnog rada za svih 48 pomičnih polja. Pretraga dobiva samo boje polja. Ne zna kojim je potezima kocka promiješana. Izvorni projekt koristio je IBM CPLEX, a ova verzija računa rješenje u pregledniku.</p>
-<p>Do 10 četvrtinskih okreta dvosmjerna pretraga pronalazi najkraći put. Za složenije položaje dvofazna pretraga prvo usmjerava kutove i bridove te vraća srednje bridove u njihov sloj. Potom raspoređuje dijelove na prava mjesta. Takvo rješenje provjeravamo, ali ne jamčimo da je najkraće.</p>
+<p>Do 10 četvrtinskih okreta dvosmjerna pretraga pronalazi najkraći put. Za složenije položaje dvofazna pretraga prvo usmjerava kutove i bridove te vraća srednje bridove u njihov sloj. Potom raspoređuje dijelove na prava mjesta. Nakon prvog rješenja pretraga ispituje druge prijelaze između faza u tri orijentacije, u oba smjera. Za poboljšanje ima do 5,5 sekundi ili dok ne dosegne 25 poteza ili manje. Prikazuje se najbolji provjereni slijed, bez jamstva optimalnosti.</p>
 <p>Duljina miješanja nije mjera težine. Različiti nizovi mogu dovesti do istog položaja. Svakih 90° računa se kao jedan potez, a 180° kao dva. Oznake prate izvorne matrice iz rada. Gledano izravno u stranu, R je suprotno od kazaljke na satu, a R′ u smjeru kazaljke, obrnuto od standardne notacije.</p>
 <p>¹ Kod kratke pretrage brojimo stanja u oba skupa, a kod dvofazne posjete čvorovima pretrage, uključujući ponavljanja. Visina stupaca koristi logaritamsku skalu. Vrijeme uključuje pripremu tablica.</p></details>
 </main>
-<script src="moves.js"></script><script src="geometry.js"></script><script src="render.js"></script><script src="lab.js?v=3"></script>
+<script src="moves.js"></script><script src="geometry.js"></script><script src="render.js"></script><script src="lab.js?v=4"></script>
 </html>
